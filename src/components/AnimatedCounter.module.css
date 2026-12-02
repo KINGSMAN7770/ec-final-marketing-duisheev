@@ -1,0 +1,52 @@
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 20px;
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.number {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums; /* цифры одной ширины, текст не «прыгает» */
+}
+
+.label {
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+/* На тёмном фоне: полупрозрачная карточка, жёлтые цифры */
+.dark {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dark .number {
+  color: var(--color-highlight);
+}
+
+.dark .label {
+  color: var(--color-text-inverse-muted);
+}
+
+/* На светлом фоне: белая карточка с малиновой полосой сверху */
+.light {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-accent);
+  box-shadow: var(--shadow);
+}
+
+.light .number {
+  color: var(--color-accent);
+}
+
+.light .label {
+  color: var(--color-text-muted);
+}

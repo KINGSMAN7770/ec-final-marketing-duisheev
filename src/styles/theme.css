@@ -1,0 +1,89 @@
+/*
+ * Тема сайта: все цвета, шрифты, размеры, пропорции и скругления в одном месте.
+ * Основа — дизайн-токены сайта колледжа https://college.edu.kg/
+ * (в скобках указано имя переменной на сайте колледжа, откуда взято значение).
+ * Чтобы перекрасить или перестроить весь сайт, достаточно поменять значения здесь.
+ */
+
+:root {
+  /* ========== ЦВЕТА ========== */
+
+  /* Фирменные цвета колледжа */
+  --color-primary: #0c1830;        /* тёмно-синий (--v2-color-navy) */
+  --color-primary-dark: #08121f;   /* самый тёмный (--v2-color-ink-deep) */
+  --color-primary-light: #203860;  /* светлее, для градиентов (--v2-color-navy-2) */
+  --color-primary-soft: #e9edff;   /* светло-голубой фон бейджей (--v2-color-cobalt-wash) */
+
+  /* Акценты: кнопки «Поступить», бейджи, счётчики, графики */
+  --color-accent: #9a1a3e;         /* малиновый (--v2-color-crimson) */
+  --color-accent-hover: #7f1432;   /* тот же оттенок, темнее на ~15% для :hover */
+  --color-accent-soft: #fbeaee;    /* бледно-розовый фон (--v2-color-blush) */
+  --color-highlight: #ffd23f;      /* жёлтый маркетинговый акцент (--v2-color-tape) */
+  --color-link: #3a70d2;           /* ссылки и графики (--v2-color-sky) */
+
+  /* Фоны и поверхности */
+  --color-bg: #ffffff;             /* фон страницы (--v2-color-paper) */
+  --color-surface: #f6f7fa;        /* фон секций и карточек (--v2-color-mist) */
+  --color-border: #e3e5ec;         /* рамки и разделители (--v2-color-line) */
+
+  /* Текст */
+  --color-text-main: #0b0d12;      /* основной текст (--v2-color-ink) */
+  --color-text-muted: #5e6270;     /* второстепенный текст (--v2-color-slate) */
+  --color-text-inverse: #ffffff;   /* текст на тёмном фоне */
+  --color-text-inverse-muted: #8fa3cc; /* приглушённый на тёмном (--v2-color-footer-muted) */
+
+  /* Статусы (валидация форм) */
+  /* TODO: сверить с https://college.edu.kg/ — там нет статусных цветов, подобраны под палитру */
+  --color-success: #1f8a4c;
+  --color-warning: #d97706;
+  --color-error: #c62828;
+
+  /* ========== ШРИФТЫ (как на college.edu.kg, все с кириллицей) ========== */
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-heading: 'Montserrat', system-ui, sans-serif;
+  --font-display: 'Unbounded', 'Montserrat', sans-serif; /* крупные заголовки и цифры */
+
+  /* Размеры текста: clamp(минимум, «резиновое» значение, максимум) —
+     на телефоне шрифт меньше, на десктопе больше, без медиазапросов */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;                          /* 18px (--v2-text-body) */
+  --text-h3: clamp(1.25rem, 2.5vw, 1.75rem);    /* до 28px (--v2-text-h3) */
+  --text-h2: clamp(1.75rem, 4.5vw, 3rem);       /* до 48px */
+  --text-h1: clamp(2.25rem, 7vw, 4.5rem);       /* до 72px */
+
+  /* ========== ОТСТУПЫ ========== */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;                             /* (--v2-spacing-gutter) */
+  --section-padding: clamp(56px, 9vw, 112px);   /* вертикальный отступ секций */
+
+  /* ========== СКРУГЛЕНИЯ ========== */
+  --radius-sm: 4px;                /* строгие углы, как у колледжа (--v2-radius-sm) */
+  --radius: 12px;                  /* карточки */
+  --radius-lg: 20px;               /* крупные блоки, hero */
+  --radius-pill: 999px;            /* кнопки-«таблетки» (--v2-radius-pill) */
+
+  /* ========== ФОТО: пропорции и заглушки (используются в PhotoSlot) ========== */
+  --photo-radius: var(--radius);   /* единое скругление для всех фото */
+  --ratio-card: 16 / 10;           /* превью кейсов, проектов, новостей */
+  --ratio-wide: 21 / 9;            /* широкие баннеры, обложка новости */
+  --ratio-portrait: 4 / 5;         /* фото преподавателей */
+  --ratio-square: 1 / 1;           /* аватары, логотипы партнёров */
+
+  --placeholder-bg: var(--color-surface);
+  --placeholder-stripe: rgba(12, 24, 48, 0.04);  /* диагональная штриховка */
+  --placeholder-icon: #a0aac0;
+  --placeholder-text: var(--color-text-muted);
+
+  /* ========== ТЕНИ И АНИМАЦИИ ========== */
+  --shadow: 0 8px 24px rgba(12, 24, 48, 0.08);
+  --shadow-hover: 0 16px 40px rgba(12, 24, 48, 0.14);
+  --transition: 0.25s ease;
+
+  /* ========== РАСКЛАДКА ========== */
+  --container: 1240px;
+  --header-height: 72px;
+}

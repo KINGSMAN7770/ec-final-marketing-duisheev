@@ -1,0 +1,64 @@
+/* Все размеры и цвета — из theme.css (--photo-radius, --ratio-*, --placeholder-*) */
+
+.slot {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--photo-radius);
+  background: var(--placeholder-bg);
+}
+
+/* Пропорции: блок сам держит высоту, даже пока фото не загрузилось,
+   поэтому страница не «прыгает» при загрузке */
+.card { aspect-ratio: var(--ratio-card); }
+.wide { aspect-ratio: var(--ratio-wide); }
+.portrait { aspect-ratio: var(--ratio-portrait); }
+.square { aspect-ratio: var(--ratio-square); }
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* заполняет блок без искажений, лишнее обрезается */
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+
+/* Лёгкое приближение фото при наведении на карточку, внутри которой лежит слот */
+a:hover .image,
+article:hover .image {
+  transform: scale(1.04);
+}
+
+/* ---------- Заглушка ---------- */
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  text-align: center;
+  /* Диагональная штриховка — видно, что это место под фото */
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--placeholder-stripe) 0 10px,
+    transparent 10px 20px
+  );
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: var(--placeholder-icon);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--placeholder-text);
+}
