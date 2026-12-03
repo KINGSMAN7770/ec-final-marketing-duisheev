@@ -102,6 +102,22 @@ button {
   color: var(--color-primary);
 }
 
+/* ---------- Секции страниц ---------- */
+
+.section {
+  padding: var(--section-padding) 0;
+}
+
+/* Чередование фонов, чтобы секции визуально отделялись */
+.section-surface {
+  background: var(--color-surface);
+}
+
+.section-dark {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
 /* ---------- Каркас приложения ---------- */
 
 .app {
