@@ -17,11 +17,11 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
+/* Одна горизонтальная линия: логотип | меню (растягивается) | кнопка */
 .inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
   height: 100%;
 }
 
@@ -73,8 +73,16 @@
 }
 
 /* ---------- Навигация (десктоп) ---------- */
+.nav {
+  flex: 1;                  /* занимает всё место между логотипом и кнопкой */
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
 .navList {
   display: flex;
+  align-items: center;
   gap: 2px;
   list-style: none;
 }
@@ -82,9 +90,11 @@
 .navLink {
   position: relative;
   display: block;
-  padding: 8px 10px;
-  font-size: 0.92rem;
+  padding: 8px 9px;
+  font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;      /* «О направлении» не разрывается на две строки */
   color: var(--color-text-inverse-muted);
   transition: color var(--transition);
 }
@@ -114,7 +124,9 @@
 }
 
 .ctaDesktop {
+  flex-shrink: 0;           /* кнопка не сжимается */
   padding: 10px 22px;
+  font-size: 0.9rem;
   white-space: nowrap;
 }
 
@@ -156,10 +168,11 @@
   background: rgba(8, 18, 31, 0.6);
 }
 
-/* ---------- Планшеты и мобильные: до 1150px меню не помещается в строку ---------- */
-@media (max-width: 1150px) {
+/* ---------- Планшеты и мобильные: уже 1240px все 9 пунктов не помещаются в строку ---------- */
+@media (max-width: 1240px) {
   .burger {
     display: block;
+    margin-left: auto;      /* прижимаем бургер к правому краю */
   }
 
   .ctaDesktop {
@@ -173,6 +186,7 @@
     z-index: 101;
     display: flex;
     flex-direction: column;
+    justify-content: flex-start;
     gap: 24px;
     width: min(320px, 85vw);
     height: 100vh;
@@ -192,6 +206,7 @@
 
   .navList {
     flex-direction: column;
+    align-items: stretch;
   }
 
   .navLink {
